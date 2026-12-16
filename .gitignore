@@ -1,0 +1,34 @@
+# Personal data: never commit generated stats, narratives, or decks.
+wrapped-output/
+stats.json
+narrative.json
+private-denylist.json
+ai-wrapped-*.html
+ai-wrapped-*.png
+
+# Local test screenshots (tests/visual_check.py)
+shots/
+
+# Internal planning notes
+docs/superpowers/
+
+# Python and tooling caches
+__pycache__/
+*.pyc
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and scratch
+*.log
+*.tmp
