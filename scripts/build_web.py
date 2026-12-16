@@ -13,6 +13,7 @@ import render_wrapped as rw  # noqa: E402
 
 def main() -> int:
     stats = cs.build_demo(dt.date.today().year)
+    stats["repo_url"] = "https://github.com/krishkraft/ai-wrapped"
     narrative = rw.fallback_narrative(stats)
     out = ROOT / "docs" / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)

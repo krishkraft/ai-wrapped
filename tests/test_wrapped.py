@@ -480,6 +480,8 @@ console.log(vm.runInNewContext(runner));
         self.assertTrue(web.exists())
         text = web.read_text(encoding="utf-8")
         self.assertIn('"is_demo":true', text)
+        self.assertIn("https://github.com/krishkraft/ai-wrapped", text)
+        self.assertIn('id="ghLink"', text)
         self.assertNotIn("__WRAPPED_", text)
 
     def test_cli_no_agent_no_narrative(self):

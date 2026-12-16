@@ -296,10 +296,11 @@ body.report .slide.pre { visibility: visible; }
 body:not(.report) .deck:not([data-cur="poster"]) #pngBtn { display: none; }
 .pill {
   border: 1px solid var(--glass-edge); background: var(--glass); border-radius: 999px; height: 32px; min-width: 32px; padding: 0 11px;
-  display: inline-grid; place-items: center; font-size: 12px; font-weight: 650; cursor: pointer;
+  display: inline-grid; place-items: center; font-size: 12px; font-weight: 650; cursor: pointer; color: inherit; text-decoration: none;
   backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
   transition: transform 120ms var(--ease-out), background 160ms;
 }
+.pill[hidden] { display: none !important; }
 @media (hover: hover) and (pointer: fine) { .pill:hover { background: rgba(255,255,255,.18); } .btn:hover { opacity: .92; } }
 .pill svg { width: 15px; height: 15px; }
 
@@ -414,6 +415,7 @@ body.report .poster { min-height: 0; }
       <div class="toprow">
         <div class="brand"><span class="dot" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1.5L9.7 6.3L14.5 8L9.7 9.7L8 14.5L6.3 9.7L1.5 8L6.3 6.3L8 1.5Z" fill="url(#okSpark)"/><defs><linearGradient id="okSpark" x1="1.5" y1="1.5" x2="14.5" y2="14.5"><stop stop-color="#fff"/><stop offset="1" stop-color="#60a5fa"/></linearGradient></defs></svg></span><span id="brandText">AI Wrapped</span></div>
         <div class="tools">
+          <a class="pill" id="ghLink" hidden target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub" title="View source on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.17 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5z"/></svg></a>
           <button class="pill" id="pauseBtn" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg></button>
           <button class="pill" id="importBtn" type="button" aria-label="Import chat exports">Import</button>
           <button class="pill" id="pngBtn" type="button" aria-label="Download poster as PNG">PNG</button>
@@ -1411,6 +1413,7 @@ function blankStatsFrom(curStats, yearOverride) {
     year: yr,
     window: win,
     is_demo: false,
+    ...(curStats.repo_url ? { repo_url: curStats.repo_url } : {}),
     privacy: { repos: 'codenames', titles: false },
     sources: [],
     totals: {
@@ -1564,6 +1567,8 @@ function build(at = 0) {
 }
 document.getElementById('brandText').textContent = `AI Wrapped ${yearLabel()}`;
 document.title = `AI Wrapped ${yearLabel()}`;
+const ghLink = document.getElementById('ghLink');
+if (ghLink && typeof S.repo_url === 'string' && /^https:\/\//.test(S.repo_url)) { ghLink.href = S.repo_url; ghLink.hidden = false; }
 if (S.privacy && (S.privacy.repos === 'names' || S.privacy.titles)) deck.append(h('div', { class: 'demo', style: 'background:rgba(255,160,160,.95);color:#3a0000' + (S.is_demo ? ';top:84px' : '') }, S.privacy.titles ? 'Contains real repo names and session titles' : 'Contains real repo names'));
 if (S.is_demo) deck.append(h('div', { class: 'demo' }, 'DEMO DATA · run the collector to see yours'));
 build(0);
